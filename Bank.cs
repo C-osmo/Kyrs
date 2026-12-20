@@ -6,7 +6,10 @@ namespace BankApp
     public class Bank
     {
         private List<BankAccount> accounts = new List<BankAccount>();
-
+        public Bank()
+        {
+           accounts = Storage.Load();
+        }
         public BankAccount CreateAccount(string owner, bool isSavings, decimal rate)
         {
             int id = accounts.Count + 1;
@@ -16,6 +19,7 @@ namespace BankApp
             else
                 account = new SimpleAccount { Id = id, Owner = owner };
             accounts.Add(account);
+            Save();
             return account;
         }
 
@@ -35,6 +39,8 @@ namespace BankApp
                 throw new InvalidOperationException("Нельзя переводить деньги на тот же счёт.");
             from.Withdraw(amount, "Перевод на счёт " + to.Id);
             to.Deposit(amount, "Перевод со счёта " + from.Id);
+            Save();
+
         }
         public List<BankAccount> Search(string name)
         {
@@ -49,6 +55,10 @@ namespace BankApp
         public List<BankAccount> GetSortedByBalance()
         {
             return accounts.OrderByDescending(a => a.Balance).ToList();
+        }
+        public void Save()
+        {
+            Storage.Save(accounts);
         }
     }
 }

@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 namespace BankApp
 {
    
@@ -6,7 +7,7 @@ namespace BankApp
         public int Id { get; set; }
         public string Owner { get; set; } = "";
 
-   
+        [JsonInclude]
         public decimal Balance { get; private set; }
 
         public List<string> History { get; set; } = new List<string>();
