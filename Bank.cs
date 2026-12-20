@@ -36,5 +36,19 @@ namespace BankApp
             from.Withdraw(amount, "Перевод на счёт " + to.Id);
             to.Deposit(amount, "Перевод со счёта " + from.Id);
         }
+        public List<BankAccount> Search(string name)
+        {
+            List<BankAccount> result = new List<BankAccount>();
+            foreach (BankAccount a in accounts)
+                if (a.Owner.ToLower().Contains(name.ToLower()))
+                    result.Add(a);
+            return result;
+        }
+
+     
+        public List<BankAccount> GetSortedByBalance()
+        {
+            return accounts.OrderByDescending(a => a.Balance).ToList();
+        }
     }
 }
