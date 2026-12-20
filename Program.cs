@@ -12,9 +12,10 @@ namespace BankApp
             {
                 Console.WriteLine();
                 Console.WriteLine("===== БАНКОВСКИЕ СЧЕТА =====");
+                Console.WriteLine("0 - выход");
                 Console.WriteLine("1 - создать счёт");
                 Console.WriteLine("2 - все счета (сортировка по балансу)");
-                Console.WriteLine("0 - выход");
+               
                 Console.WriteLine("3 - поиск по имени владельца");
                 Console.WriteLine("4 - пополнить");
                 Console.WriteLine("5 - снять");
